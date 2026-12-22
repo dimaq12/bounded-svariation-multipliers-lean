@@ -1,0 +1,59 @@
+{
+  "all_passed": true,
+  "checks": {
+    "rudin_shapiro_identity": {
+      "passed": true,
+      "max_relative_error": 2.8e-13
+    },
+    "dirichlet_lower_bound": {
+      "passed": true,
+      "min_ratio_to_L": 0.9745
+    },
+    "pointwise_gain": {
+      "passed": true,
+      "last_generation": [
+        {
+          "q": 2.5,
+          "L": 128,
+          "ratio": 1.4904,
+          "ratio_over_power": 0.9174
+        },
+        {
+          "q": 3.0,
+          "L": 128,
+          "ratio": 1.9733,
+          "ratio_over_power": 0.879
+        },
+        {
+          "q": 4.0,
+          "L": 128,
+          "ratio": 2.8271,
+          "ratio_over_power": 0.8405
+        },
+        {
+          "q": 8.0,
+          "L": 128,
+          "ratio": 4.8616,
+          "ratio_over_power": 0.7881
+        }
+      ]
+    },
+    "sign_block_lower_bound": {
+      "passed": true
+    },
+    "r_bound_q4": {
+      "passed": true,
+      "largest_ratio": 1.1705,
+      "bound": 1.3161
+    },
+    "summability_threshold": {
+      "passed": true,
+      "relative_change_rho_4_4": 0.0,
+      "growth_rho_4": 1049000.0
+    },
+    "diagonal_blocks_bounded_on_L2": {
+      "passed": true,
+      "largest_ratio": 0.7828
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Fourier multipliers of bounded s-variation: necessity of the decay condition",
+  "description": "<p>Paper and Lean 4 formalisation. For X = l^p with 2 &lt; p &lt; infinity an operator-valued symbol on the line is constructed whose range is R-bounded and whose dyadic s-variations are uniformly bounded for all s &ge; 1, and even rho-summable for every rho &gt; r with 1/r = 1/2 - 1/p, while the Fourier multiplier is unbounded on L^P(R;X) for all P. This answers in the negative a question of Deng, Lorist and Veraar on the decay condition in their multiplier theorem, and shows that the exponent in this condition is optimal for these spaces. It is also shown that the vector-valued Rubio de Francia inequality implies a lower estimate of Hausdorff-Young type for trigonometric polynomials.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Serikov, Dmitry"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "operator-valued Fourier multipliers",
+    "s-variation",
+    "R-boundedness",
+    "Rudin-Shapiro polynomials",
+    "Fourier type",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2601.04803",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1007/s00233-024-10441-x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.25173371",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/TauCetiProject/TauCeti",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

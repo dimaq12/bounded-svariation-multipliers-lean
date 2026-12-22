@@ -1,0 +1,394 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Fourier multipliers of bounded s-variation: necessity of the decay condition},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\makeatletter\g@addto@macro\UrlSpecials{\do\ℓ{\ensuremath{\ell}}}\makeatother
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize\raggedright Lean: #1.\par}\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\bnorm}[1]{\Bigl\lVert#1\Bigr\rVert}
+\newcommand{\babs}[1]{\Bigl\lvert#1\Bigr\rvert}
+\newcommand{\Ran}{\operatorname{Ran}}
+
+\title[Necessity of the decay condition]{Fourier multipliers of bounded $s$-variation:\\ necessity of the decay condition}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 42A45; Secondary 42B25, 46B09, 46B20, 46E40, 68V20}
+\keywords{operator-valued Fourier multipliers, $s$-variation, $\mathcal R$-boundedness, type and cotype, Rudin--Shapiro polynomials, Fourier type}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Deng, Lorist and Veraar proved a Fourier multiplier theorem for operator-valued symbols $m$ with $\mathcal R$-bounded range whose homogeneous $s$-variations over the dyadic intervals are $r$-summable, where $1/r=1/t-1/q$ is determined by the type $t$ of the target space and the cotype $q$ of the domain space. They asked whether the summability can be replaced by uniform boundedness. We show that it cannot. For $X=Y=\ell^p$ with $2<p<\infty$ we construct a symbol with $\mathcal R$-bounded range whose dyadic $s$-variations are uniformly bounded for all $s\ge1$, and even $\rho$-summable for every $\rho>r$, such that the Fourier multiplier is unbounded on $L^P(\R;\ell^p)$ for every $P$. Thus the exponent $r$ is optimal for these spaces. The construction combines Rudin--Shapiro signs with blocks of orthogonal signs, and the lower bound holds at every point of the line. We also show that the vector-valued Rubio de Francia inequality of the same authors implies a lower estimate of Hausdorff--Young type for trigonometric polynomials, which gives the Fourier type properties anticipated in that paper. The main theorem and the coefficient estimate are verified in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The question}
+Let $X$ and $Y$ be complex Banach spaces and let $m:\R\to\cL(X,Y)$ be bounded and strongly measurable. The Fourier multiplier with symbol $m$ is
+\[
+T_mf=\cF^{-1}(m\cdot\cF f),\qquad f\in\cS(\R;X).
+\]
+For $s\in[1,\infty)$ and a set $J\subseteq\R$ let
+\[
+[m]_{V^s(J)}=\sup_{t_0<\dots<t_N}\Bigl(\sum_{i=0}^{N-1}\norm{m(t_{i+1})-m(t_i)}^s\Bigr)^{1/s},
+\]
+where the points $t_i$ belong to $J$, and let $\Delta=\{\pm[2^k,2^{k+1}):k\in\Z\}$ be the dyadic partition. Deng, Lorist and Veraar~\cite[Theorems~1.2 and~5.2]{DLV26} proved the following theorem. Let $\theta\in(0,1]$, $t\in(1,2]$, $q\in[2,\infty)$ and
+\begin{equation}\label{eq:r}
+\frac1r=\frac1t-\frac1q .
+\end{equation}
+Let $X$ be a $\theta$-intermediate UMD space with cotype $q$, that is, $X=[Z,H]_\theta$ with a UMD space $Z$ and a Hilbert space $H$, and let $Y$ be a UMD space with type $t$. If $1\le s<\frac2{2-\theta}$, if the range of $m$ is $\cR$-bounded and if
+\begin{equation}\label{eq:decay}
+\Bigl(\sum_{J\in\Delta}[m]_{V^s(J)}^r\Bigr)^{1/r}<\infty,
+\end{equation}
+then $T_m$ is bounded from $L^p(\R;X)$ to $L^p(\R;Y)$ for all $p\in(s,\infty)$, with weighted estimates, and for all $p\in(1,\infty)$ if $Y$ is also $\theta$-intermediate UMD. They call \eqref{eq:decay} the decay condition, remark that they do not know whether it is necessary, and note that it can be avoided if $X$ has cotype $2$ and $Y$ has type $2$, in which case $r=\infty$. In Problem~2 at the end of \cite{DLV26} they ask whether it can be removed, that is, whether it is enough to assume that the range of $m$ is $\cR$-bounded and that
+\begin{equation}\label{eq:sup}
+\sup_{J\in\Delta}[m]_{V^s(J)}<\infty .
+\end{equation}
+
+\subsection*{The answer}
+\begin{theorem}\label{thm:main}
+Let $2<p<\infty$, $X=\ell^p(\N)$ and $\frac1r=\frac12-\frac1p$. There is a strongly measurable $m:\R\to\cL(X)$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The range of $m$ is $\cR$-bounded.
+\item For every $s\ge1$ we have $\sup_{J\in\Delta}[m]_{V^s(J)}<\infty$, and $\sum_{J\in\Delta}[m]_{V^s(J)}^\rho<\infty$ for every $\rho>r$.
+\item $m=0$ on $(-\infty,1)$ and $\norm{m(\xi)}\to0$ as $\abs\xi\to\infty$.
+\item For no $P\in[1,\infty]$ is $T_m$ bounded on $L^P(\R;X)$.
+\end{enumerate}
+\end{theorem}
+\leannote{\lean{decay_condition_necessary}}
+
+All hypotheses of \cite[Theorem~1.2]{DLV26} other than \eqref{eq:decay} are satisfied with $Y=X$. Indeed, $\ell^p$ has type $2$ and cotype $p$ \cite[Section~2.4]{DLV26} (see \cite{HNVW2}), so that $r$ is the number in \eqref{eq:r}, and it is a $\theta$-intermediate UMD space for every $\theta<2/p$, since $\ell^p=[\ell^{p_0},\ell^2]_\theta$ with $\frac1p=\frac{1-\theta}{p_0}+\frac\theta2$ \cite[Section~2.3]{DLV26}. Thus Problem~2 of \cite{DLV26} has a negative answer for every $s$ in the range of the theorem, for every exponent $P\in(1,\infty)$, and for each of the spaces $\ell^p$, $2<p<\infty$. Moreover, in the scale of the conditions $\ell^\rho(\dot V^s(\Delta))$ the exponent $\rho=r$ of \cite{DLV26} is the largest possible one for $X=Y=\ell^p$. In fact, the failure in \textup{(iv)} is witnessed by Schwartz functions whose Fourier transforms are compactly supported in $(1,\infty)$ (\lean{exists_pointwise_gain}).
+
+For $p=2$ there is nothing to show, because then $r=\infty$ and \eqref{eq:sup} suffices by \cite{DLV26}. The case $1<p<2$ follows from Theorem~\ref{thm:main} by duality, and further spaces, including pairs $X\ne Y$ with arbitrary exponents $t\le2\le q$, are treated in Section~\ref{sec:more}. In particular the answer is the same for the infinite-dimensional spaces $L^p$ and for the Schatten classes $S^p$, $1<p<\infty$, $p\ne2$.
+
+\subsection*{Idea of the construction}
+On a dyadic interval we take $m=\mu A$, where $A$ is a fixed operator and $\mu$ is a step function with values $\pm1$ on $L$ unit intervals, given by the Rudin--Shapiro signs. The operator $T_\mu\otimes I$ has norm at least $cL^{1/2-1/p}$ on $L^P(\R;\ell^p)$ for all $P$, and $[m]_{V^s}$ is of order $\norm A L^{1/s}$. On $N$ dyadic intervals we use $N$ different operators $A_k$, whose norms are only $N^{-1/r}$ but which together have $\cR$-bound of order one. Condition \eqref{eq:sup} involves only the norms $\norm{A_k}$, which are small: for a given $s$ it permits $L$ of order $N^{s/r}$, and $L=N^{1/r}$ is permitted for all $s\ge1$ at once. The norm of $T_m$ is governed by the $\cR$-bound of $\{A_k\}$, which is of order one, so the factor $L^{1/2-1/p}$ is not compensated.
+
+\subsection*{Relation to known results}
+Theorem~\ref{thm:main} is consistent with the known sufficient conditions. In the operator-valued Marcinkiewicz theorem of \v Strkalj and Weis~\cite{SW07}, and in the results of Hyt\"onen and Potapov~\cite{HP06} for $s>1$, the variation of $m$ is measured by a Minkowski functional of an $\cR$-bounded set; for our symbol no such variation is bounded, since otherwise $T_m$ would be bounded by \cite{SW07}. For $s=1$ our example shows that in the Marcinkiewicz theorem the $\cR$-bounded variation cannot be replaced by the combination of $\cR$-bounded range and bounded variation in norm. Arendt and Bu~\cite{AB04} showed that the operator-valued Marcinkiewicz and Mikhlin theorems with estimates in the operator norm hold only on spaces isomorphic to a Hilbert space. In their examples the range of the symbol is an arbitrary bounded sequence of operators, and the multiplier is unbounded because this range is not $\cR$-bounded; recall that $\cR$-boundedness of the range is necessary by Cl\'ement and Pr\"uss~\cite{CP01}. In Theorem~\ref{thm:main} the range is $\cR$-bounded. In \cite{DLV26} the removal of decay conditions is related to the techniques of \cite{GW03,Hy04}; the theorems of \cite{GW03} assume Fourier type and Besov smoothness of $m$. We have not studied whether such conditions, scaled on the dyadic intervals, can be combined with \eqref{eq:sup}. The scalar theorem of Coifman, Rubio de Francia and Semmes~\cite{CRS88} holds for bounded symbols satisfying \eqref{eq:sup} with $\frac1s>\abs{\frac12-\frac1P}$. To our knowledge the question of \cite{DLV26} was open.
+
+\subsection*{The Rubio de Francia inequality}
+The proof in \cite{DLV26} rests on the estimate \cite[Theorem~1.5]{DLV26}
+\begin{equation}\label{eq:Rubio}
+\bnorm{\Bigl(\sum_{I\in\mathcal I}\norm{S_If}_X^q\Bigr)^{1/q}}_{L^P(\R)}\le C\norm f_{L^P(\R;X)}
+\end{equation}
+for families $\mathcal I$ of disjoint intervals, where $S_I=T_{\1_I}$. Problem~1 of \cite{DLV26} asks for a characterisation of \eqref{eq:Rubio} by geometric properties of $X$. The authors show that \eqref{eq:Rubio} implies cotype $q$ \cite[Proposition~4.3]{DLV26} and expect that Fourier type properties can be derived as in Section~2.4 of their earlier paper~\cite{DLV24}. In Section~\ref{sec:Rubio} we carry this out: \eqref{eq:Rubio} implies
+\[
+\Bigl(\sum_k\norm{v_k}^q\Bigr)^{1/q}\le C'\,\bnorm{\sum_k e_kv_k}_{L^P(\T;X)}
+\]
+for all trigonometric polynomials, and hence, by the argument of \cite[Propositions~2.9 and~2.10]{DLV24}, that $X$ has Fourier type $\sigma$ for every $\sigma\in[1,2]$ with $\frac1\sigma>1-\frac{\min\{P',2\}}{2q}$ (matching the range of \cite[Proposition~2.10(2)]{DLV24}). This confirms the expectation stated in \cite{DLV26}; the argument is that of \cite{DLV24}. Problem~1 of \cite{DLV26} remains open.
+
+\subsection*{Formalisation}
+Theorem~\ref{thm:main}, Theorem~\ref{thm:coeff} and all lemmas on which they depend are verified in Lean~4 (version 4.36.0) with Mathlib; no statement is assumed without proof. The names of the corresponding declarations are given after the statements; the prefix \texttt{SVariationMultipliers} is omitted. Not formalised: Section~\ref{sec:more}, Corollary~\ref{cor:Fourier}, and Remarks~4.3, 4.4 and~\ref{rem:rankone}. The facts on type, cotype and interpolation of $\ell^p$ used in the introduction are quoted from \cite{DLV26,HNVW2}. A complete list of the declarations is in Section~\ref{sec:list}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+The Fourier transform is $\cF f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$, and we write $e(x)=e^{2\pi ix}$. In the formalisation $T_m$ is defined on $\cS(\R;X)$ by the inverse Fourier integral of $\xi\mapsto m(\xi)\cF f(\xi)$, which converges absolutely if $m$ is bounded and strongly measurable. We call $T_m$ bounded from $L^P(\R;X)$ to $L^P(\R;Y)$ if $\norm{T_mf}_{L^P(\R;Y)}\le C\norm f_{L^P(\R;X)}$ for all $f\in\cS(\R;X)$.
+\leannote{\lean{mulOp}, \lean{integrable_symbol_mul}, \lean{LpBoundedMultiplier}, \lean{sVariation}, \lean{sVariation_one}, \lean{dyadicInterval}}
+
+Let $(\eps_i)$ be independent random signs. A family $\mathcal A\subseteq\cL(X,Y)$ is $\cR$-bounded if there is a constant $C$ with
+\[
+\Bigl(\E\bnorm{\sum_{i=1}^n\eps_iA_ix_i}^2\Bigr)^{1/2}\le C\Bigl(\E\bnorm{\sum_{i=1}^n\eps_ix_i}^2\Bigr)^{1/2},\qquad A_i\in\mathcal A,\ x_i\in X,\ n\in\N ,
+\]
+which is equivalent to the first-moment definition \cite[Definition~3.1]{DLV26} by the Kahane--Khintchine inequalities.
+\leannote{\lean{signMean}, \lean{RBoundedBy}, \lean{IsRBounded}}
+
+\begin{lemma}[Khintchine]\label{lem:Khintchine}
+For complex numbers $a_i$ we have $\E\abs{\sum\eps_ia_i}^2=\sum\abs{a_i}^2$, and for every $q>0$ there is $K_q$ with $\E\abs{\sum\eps_ia_i}^q\le K_q(\sum\abs{a_i}^2)^{q/2}$.
+\end{lemma}
+\leannote{\lean{signMean_norm_sq}, \lean{khintchine}}
+\begin{proof}
+The first statement is orthogonality. For the second one may assume that the $a_i$ are real and $\sum a_i^2=1$. Then $\E e^{\pm\sum\eps_ia_i}=\prod\cosh a_i\le e^{1/2}$, and $u^q\le C_qe^u$ for $u\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:step}
+Let $M:\N\to E$ be a sequence in a normed space, let $a<b$ be nonnegative integers and $m(\xi)=M(\lfloor\xi\rfloor)$ on $J=[a,b)$. Then $[m]_{V^s(J)}\le2\sum_{a\le i<b}\norm{M(i)}$ for all $s\ge1$.
+\end{lemma}
+\leannote{\lean{sVariation_le}, \lean{sum_edist_le}, \lean{sVariation_step_le}}
+\begin{proof}
+Since $s\ge1$, it suffices to consider $s=1$. For an increasing sequence of integers $u_0\le\dots\le u_N$ in $[a,b)$, the nonzero terms of $\sum\norm{M(u_{i+1})-M(u_i)}$ have $u_i<u_{i+1}$ and are at most $\norm{M(u_i)}+\norm{M(u_{i+1})}$; every index occurs at most once as a left point and at most once as a right point.
+\end{proof}
+
+\subsection*{Rudin--Shapiro signs}
+Define $a^{(0)}=b^{(0)}=(1)$ and, by concatenation, $a^{(n+1)}=(a^{(n)},b^{(n)})$, $b^{(n+1)}=(a^{(n)},-b^{(n)})$; see~\cite{Sh51,Ru59}. These are sequences of signs of length $L=2^n$. Put
+\[
+P_n(x)=\sum_{j=0}^{L-1}a^{(n)}_je(jx),\qquad D_n(x)=\sum_{j=0}^{L-1}e(jx).
+\]
+
+\begin{lemma}\label{lem:RS}
+Let $L=2^n$. For all $x\in\R$ we have $\abs{P_n(x)}\le\sqrt{2L}$, and there is $l\in\{0,\dots,4L-1\}$ with $\abs{D_n(x-\frac l{4L})}\ge\frac L2$.
+\end{lemma}
+\leannote{\lean{rsSign}, \lean{rs_parallelogram}, \lean{rs_flat}, \lean{dirichlet_lower}, \lean{exists_shift}}
+\begin{proof}
+If $Q_n$ is the polynomial with coefficients $b^{(n)}$, then $P_{n+1}=P_n+e(2^nx)Q_n$ and $Q_{n+1}=P_n-e(2^nx)Q_n$, so that $\abs{P_n}^2+\abs{Q_n}^2=2^{n+1}$ by the parallelogram law. For the second statement choose $l$ such that the distance of $x-\frac l{4L}$ to $\Z$ is at most $\frac1{8L}$. For $\abs y\le\frac1{8L}$ and $0\le j<L$ we have $\abs{2\pi jy}\le\frac\pi4\leq1$, hence $\operatorname{Re}e(jy)=\cos(2\pi jy)\ge\frac12$.
+\end{proof}
+
+\subsection*{Frequency packets}
+Fix a nonzero $g\in C_c^\infty(\R)$ with support in $(0,1)$ and let $\psi=\cF^{-1}g\in\cS(\R)$.
+
+\begin{lemma}\label{lem:packet}
+Let $S$ be a finite set, $\alpha_s\in\R$, $v_s\in X$ for $s\in S$, and $f(x)=\psi(x)\sum_{s\in S}e(\alpha_sx)v_s$. Then $f\in\cS(\R;X)$ and $\cF f(\xi)=\sum_sg(\xi-\alpha_s)v_s$. If $m(\xi)v_s=M_sv_s$ for all $\xi\in[\alpha_s,\alpha_s+1)$ and $s\in S$, then
+\[
+T_mf(x)=\psi(x)\sum_{s\in S}e(\alpha_sx)M_sv_s .
+\]
+\end{lemma}
+\leannote{\lean{bump}, \lean{profile}, \lean{packet}, \lean{fourier_packet}, \lean{packet_apply}, \lean{mulOp_packet}}
+The proof is a direct computation with the inversion formula.
+
+\section{Blocks of signs on \texorpdfstring{$\ell^p$}{lp}}\label{sec:blocks}
+
+Let $2<p<\infty$. For $N\in\N$, $N\geq1$, let $\sigma_k:\{0,\dots,2^N-1\}\to\{\pm1\}$, $0\le k<N$, be the sign $\sigma_k(e)=(-1)^{e_k}$, where $e_k$ is the $k$-th binary digit of $e$. With the uniform distribution on $\{0,\dots,2^N-1\}$ these are independent random signs. Let $(N_n)_{n\ge0}$ be positive integers. We label the coordinates of $\ell^p(\N)$ by triples $(n,k,l)\in\N^3$ and define, for $k<N_n$,
+\begin{equation}\label{eq:block}
+(A_{n,k}x)(n',e,l)=\begin{cases}c_n\,\sigma_k(e)\,x(n,k,l)&\text{if }n'=n,\ e<2^{N_n},\\0&\text{otherwise,}\end{cases}
+\qquad c_n^p\,2^{N_n}N_n^{p/2-1}=1 .
+\end{equation}
+Thus $A_{n,k}$ is, up to normalisation, the tensor product of the rank-one operator $x\mapsto x_k\sigma_k$ with the identity of $\ell^p$ in the variable $l$.
+
+\begin{lemma}\label{lem:blocks}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\norm{A_{n,k}}\le N_n^{-(1/2-1/p)}$.
+\item The family $\{cA_{n,k}:n\in\N,\ k<N_n,\ c\in[-1,1]\}$ is $\cR$-bounded, with a constant which depends only on $p$.
+\item For all $z\in\C^N$ we have $\sum_{e<2^N}\abs{\sum_{k<N}\sigma_k(e)z_k}^p\ge2^N\bigl(\sum_{k<N}\abs{z_k}^2\bigr)^{p/2}$.
+\end{enumerate}
+\end{lemma}
+\leannote{\lean{idx}, \lean{bitSign}, \lean{blockConst}, \lean{block}, \lean{norm_block_le}, \lean{blockFamily}, \lean{isRBounded_blockFamily}, \lean{sum_bitSign_sq}, \lean{sum_bitSign_rpow}}
+\begin{proof}
+(i) We have $\norm{A_{n,k}x}^p=c_n^p2^{N_n}\sum_l\abs{x(n,k,l)}^p\le N_n^{1-p/2}\norm x^p$.
+
+(ii) Let $T_i=\gamma_iA_{n_i,k_i}$ with $\gamma_i\in[-1,1]$, let $x_i\in\ell^p$, and put $a(n,k,l)=\bigl(\sum_i\abs{x_i(n,k,l)}^2\bigr)^{1/2}$. At a coordinate $(n,e,l)$ with $e<2^{N_n}$,
+\[
+\sum_i\abs{(T_ix_i)(n,e,l)}^2\le c_n^2\sum_{i:n_i=n}\abs{x_i(n,k_i,l)}^2\le c_n^2\sum_{k<N_n}a(n,k,l)^2 .
+\]
+By H\"older's inequality the power $p/2$ of the right-hand side is at most $c_n^pN_n^{p/2-1}\sum_{k<N_n}a(n,k,l)^p=2^{-N_n}\sum_{k<N_n}a(n,k,l)^p$. Summation over $e$, $l$ and $n$ gives
+\[
+\bnorm{\Bigl(\sum_i\abs{T_ix_i}^2\Bigr)^{1/2}}_{\ell^p}\le\bnorm{\Bigl(\sum_i\abs{x_i}^2\Bigr)^{1/2}}_{\ell^p}.
+\]
+By Jensen's inequality and Lemma~\ref{lem:Khintchine}, applied in each coordinate, $(\E\norm{\sum\eps_iT_ix_i}^2)^{1/2}\le(\E\norm{\sum\eps_iT_ix_i}^p)^{1/p}$ is at most $K_p^{1/p}$ times the left-hand side. Conversely, since $\abs{\cdot}^2$ of a random sum has mean equal to the square function, Minkowski's inequality in $\ell^{p/2}$ gives
+\[
+\bnorm{\sum_i\abs{x_i}^2}_{\ell^{p/2}}=\bnorm{\E\babs{\sum_i\eps_ix_i}^2}_{\ell^{p/2}}\le\E\bnorm{\sum_i\eps_ix_i}_{\ell^p}^2 .
+\]
+
+(iii) This follows from Jensen's inequality and $\E\abs{\sum\sigma_kz_k}^2=\sum\abs{z_k}^2$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+\subsection*{The symbol}
+Let $L_n=2^n$ and $N_n=2^{n^2}$, and let $\pi:\N^2\to\N$ be a bijection with $\pi(n,k)\ge n$. We use the operators \eqref{eq:block}. For $k<N_n$ and $0\le j<L_n$ put
+\[
+m(\xi)=a^{(n)}_jA_{n,k}\qquad\text{for }\xi\in\bigl[2^{\pi(n,k)}+j,\,2^{\pi(n,k)}+j+1\bigr),
+\]
+and $m=0$ elsewhere. Since $L_n\le2^{\pi(n,k)}$, these intervals lie in $[2^{\pi(n,k)},2^{\pi(n,k)+1})$, so $m$ is well defined, and it is constant on the intervals $[i,i+1)$, $i\in\Z$. Hence $m$ is strongly measurable, and by Lemma~\ref{lem:blocks}(ii) its range is $\cR$-bounded.
+\leannote{\lean{size}, \lean{symbol}, \lean{symbol_eq}, \lean{stronglyMeasurable_symbol}, \lean{range_symbol_subset}}
+
+\begin{lemma}\label{lem:variation}
+Let $s\ge1$ and $\frac1r=\frac12-\frac1p$. On $J=[2^{\pi(n,k)},2^{\pi(n,k)+1})$ we have $[m]_{V^s(J)}\le2L_nN_n^{-1/r}$ if $k<N_n$, and $[m]_{V^s(J)}=0$ otherwise. On all other dyadic intervals the variation is zero. Consequently $\sum_{J\in\Delta}[m]_{V^s(J)}^\rho<\infty$ for all $\rho>r$, and $\norm{m(\xi)}\to0$ as $\abs\xi\to\infty$.
+\end{lemma}
+\leannote{\lean{octaveBound}, \lean{sVariation_symbol_le}, \lean{sVariation_symbol_eq_zero}, \lean{tsum_octaveBound}, \lean{tsum_sVariation_symbol}, \lean{tendsto_symbol}}
+\begin{proof}
+The bound follows from Lemma~\ref{lem:step} and Lemma~\ref{lem:blocks}(i). Therefore
+\[
+\sum_{J\in\Delta}[m]_{V^s(J)}^\rho\le\sum_{n\ge0}N_n\bigl(2L_nN_n^{-1/r}\bigr)^\rho=\sum_{n\ge0}2^{(n+1)\rho-(\rho/r-1)n^2}<\infty .
+\]
+Since $\norm{m(\xi)}\le L_nN_n^{-1/r}$ on $J$ and these numbers, taken over all $(n,k)$ with $k<N_n$, form a sequence whose $\rho$-th powers are summable, $m$ tends to zero at infinity.
+\end{proof}
+
+This proves (i), (ii) and (iii). Statement (iv) follows from the next proposition, because a nonzero Schwartz function has a positive and finite norm in $L^P$ for every $P\in[1,\infty]$.
+
+\begin{proposition}\label{prop:gain}
+For every $R>0$ there is a nonzero $f\in\cS(\R;\ell^p)$, whose Fourier transform has compact support and vanishes on $(-\infty,1]$, such that
+\[
+\norm{T_mf(x)}_{\ell^p}\ge R\,\norm{f(x)}_{\ell^p}\qquad\text{for all }x\in\R .
+\]
+\end{proposition}
+\leannote{\lean{testFun}, \lean{testFun_apply}, \lean{mulOp_testFun}, \lean{norm_inVec_le}, \lean{le_norm_outVec}, \lean{exists_gain}, \lean{testFun_ne_zero}, \lean{exists_pointwise_gain}, \lean{not_lpBounded_symbol}}
+\begin{proof}
+Fix $n$, write $L=L_n$, $N=N_n$, $\omega_k=2^{\pi(n,k)}$, and let $u_{k,l}$ be the unit vector with label $(n,k,l)$. Put
+\[
+f(x)=\psi(x)\sum_{k<N}\sum_{l<4L}e(\omega_kx)\,P_n\bigl(x-\tfrac l{4L}\bigr)\,u_{k,l}.
+\]
+Expanding $P_n$ we see that $f$ is a packet with frequencies $\omega_k+j$, $0\le j<L$, and coefficients which are multiples of the vectors $u_{k,l}$. On $[\omega_k+j,\omega_k+j+1)$ we have $m=a_j^{(n)}A_{n,k}$. As $(a_j^{(n)})^2=1$, Lemma~\ref{lem:packet} gives
+\[
+T_mf(x)=\psi(x)\sum_{k<N}\sum_{l<4L}e(\omega_kx)\,D_n\bigl(x-\tfrac l{4L}\bigr)\,A_{n,k}u_{k,l}.
+\]
+By Lemma~\ref{lem:RS}, $\norm{f(x)}^p\le\abs{\psi(x)}^p\,4LN\,(2L)^{p/2}$. On the other hand, let $l$ be the index in Lemma~\ref{lem:RS} for the point $x$. Taking into account only the coordinates $(n,e,l)$ with $e<2^N$ and using Lemma~\ref{lem:blocks}(iii),
+\[
+\norm{T_mf(x)}^p\ge\abs{\psi(x)}^p\Bigl(\frac L2\Bigr)^pc_n^p\sum_{e<2^N}\babs{\sum_{k<N}\sigma_k(e)e(\omega_kx)}^p\ge\abs{\psi(x)}^p\Bigl(\frac L2\Bigr)^pc_n^p2^NN^{p/2}=\abs{\psi(x)}^pN\Bigl(\frac L2\Bigr)^p .
+\]
+Hence $\norm{T_mf(x)}^p\ge\kappa_pL^{p/2-1}\norm{f(x)}^p$ with $\kappa_p=2^{-3p/2-2}$. Since $p>2$ and $L=2^n$, the factor tends to infinity with $n$. Finally $f\ne0$, since $T_mf(x)\ne0$ whenever $\psi(x)\ne0$.
+\end{proof}
+
+\begin{remark}
+For a single $n$ one obtains the quantitative statement that for $N$ dyadic intervals, with $\cR$-bounded range and $\sup_J[m]_{V^s(J)}\le1$, the norm of $T_m$ can be as large as a constant times $N^{s/r^2}$: choose $L$ of order $N^{s/r}$ and note that $\frac12-\frac1p=\frac1r$ and that a function with $L$ jumps of size $2N^{-1/r}$ has $s$-variation at most $2L^{1/s}N^{-1/r}$. On the other hand, \cite{DLV26} gives the upper bound $CN^{1/r}$ if $s<\frac{2}{2-\theta}$. We do not know the optimal power.
+\end{remark}
+
+\begin{remark}
+Replacing the step functions by smooth ones which agree with them on the supports of $\cF f$ for the test functions $f$, one obtains a symbol in $C^\infty(\R;\cL(X))$ with the same properties: the supports leave gaps around the integers, in which one can pass from one value to the next monotonically along the segment between them, so that the estimates of Lemma~\ref{lem:variation} remain valid up to a constant factor, and the convex hull of an $\cR$-bounded set is $\cR$-bounded. The obstruction is therefore not the lack of continuity.
+\end{remark}
+
+\section{Further spaces}\label{sec:more}
+
+The results of this section are not formalised.
+
+\begin{corollary}\label{cor:dual}
+The statement of Theorem~\ref{thm:main} holds for $X=\ell^p$ with $1<p<2$, with $\frac1r=\frac1p-\frac12$ and with $P\in(1,\infty)$ in \textup{(iv)}.
+\end{corollary}
+\begin{proof}
+Let $m$ be the symbol of Theorem~\ref{thm:main} for $\ell^{p'}$ and put $\tilde m(\xi)=m(\xi)'$, where $'$ denotes the transpose with respect to the bilinear pairing of $\ell^p$ and $\ell^{p'}$. The norms, and therefore the variations, are the same. By the Kahane--Khintchine inequalities, $\cR$-boundedness of a family on $\ell^p$, $1<p<\infty$, is equivalent to the uniform boundedness of the diagonal operators $(x_i)\mapsto(T_ix_i)$ on $\ell^p(\ell^2)$, and this property passes to the transposes. Finally $\int\langle T_{\tilde m(-\cdot)}g,f\rangle=\int\langle g,T_mf\rangle$ for Schwartz functions, and $T_{\tilde m(-\cdot)}$ is conjugate to $T_{\tilde m}$ by the reflection $x\mapsto-x$, so that boundedness of $T_{\tilde m}$ on $L^P(\R;\ell^p)$ would imply that of $T_m$ on $L^{P'}(\R;\ell^{p'})$.
+\end{proof}
+
+\begin{corollary}\label{cor:compl}
+Let $X$ be a Banach space which contains a complemented subspace isomorphic to $\ell^p$ for some $p\in(1,\infty)\setminus\{2\}$, and let $\frac1r=\abs{\frac12-\frac1p}$. Then there is a symbol $m:\R\to\cL(X)$ with $\cR$-bounded range such that $\sum_{J\in\Delta}[m]^\rho_{V^s(J)}<\infty$ for all $\rho>r$ and $s\ge1$, and $T_m$ is unbounded on $L^P(\R;X)$ for all $P\in(1,\infty)$.
+\end{corollary}
+\begin{proof}
+If $\iota:\ell^p\to X$ and $\varpi:X\to\ell^p$ are bounded with $\varpi\iota=I$, take $\iota m(\cdot)\varpi$ with $m$ as above.
+\end{proof}
+This applies to infinite-dimensional spaces $L^p(\mu)$, where one takes functions constant on disjoint sets, and to the Schatten classes $S^p$, where one takes diagonal operators. In these cases $r$ is the exponent which \eqref{eq:r} gives for $X=Y$ with the type $\min\{p,2\}$ and cotype $\max\{p,2\}$ of these spaces.
+
+For $X\ne Y$ the exponents $t$ and $q$ can be prescribed.
+
+\begin{theorem}\label{thm:pairs}
+Let $1<t\le2\le q<\infty$ with $(t,q)\ne(2,2)$, let $\frac1r=\frac1t-\frac1q$, and let $u\in[t,q]$, $u\ne2$. Let $X=\ell^q(\ell^u)$ and $Y=\ell^t(\ell^u)$. There is a symbol $m:\R\to\cL(X,Y)$ with the properties \textup{(i)--(iii)} of Theorem~\ref{thm:main}, with this value of $r$, such that $T_m$ is not bounded from $L^P(\R;X)$ to $L^P(\R;Y)$ for any $P\in[1,\infty]$. For $X=\ell^q$ and $Y=\ell^t$ the same holds for $P\in(1,\infty)\setminus\{2\}$.
+\end{theorem}
+The space $X$ has cotype $q$ and is an intermediate UMD space, and $Y$ is an intermediate UMD space with type $t$; so the exponent $r$ in \eqref{eq:decay} cannot be increased for any pair $(t,q)$.
+\begin{proof}
+Let $Z=\ell^u$, respectively $Z=\C$ for the last statement, and label the first coordinate by pairs $(n,k)$. Let $A_{n,k}:\ell^q(Z)\to\ell^t(Z)$ be $N_n^{-1/r}$ times the projection onto the coordinate $(n,k)$, $k<N_n$, combined with the inclusion into $\ell^t(Z)$. To sum over different $n$, let $\lambda_n=(n+1)^{-2}$ and use $\lambda_nA_{n,k}$ instead. We have $\norm{A_{n,k}}=N_n^{-1/r}$. If $T_i=\gamma_iA_{n,k_i}$ with $\abs{\gamma_i}\leq1$ and $a_{k}=(\sum_{i}\abs{x_i(n,k)}^2)^{1/2}\in Z$, then by H\"older's inequality
+\[
+\bnorm{\Bigl(\sum_i\abs{T_ix_i}^2\Bigr)^{1/2}}_{\ell^t(Z)}\le N_n^{-1/r}\Bigl(\sum_{k<N_n}\norm{a_k}_Z^t\Bigr)^{1/t}\le\Bigl(\sum_{k<N_n}\norm{a_k}_Z^q\Bigr)^{1/q},
+\]
+so that by the Kahane--Khintchine inequalities the families $\{\gamma A_{n,k}:k<N_n,\abs\gamma\le1\}$ are $\cR$-bounded uniformly in $n$, and the union over $n$ of these families multiplied by $\lambda_n$ is $\cR$-bounded (compare \cite{Ser26R}). We define $m$ as in Section~\ref{sec:proof} with $\lambda_nA_{n,k}$ in place of $A_{n,k}$. The properties (i)--(iii) follow as before.
+
+Let $F,G:\R\to Z$ be trigonometric polynomials with frequencies $0,\dots,L-1$ such that the coefficients of $G$ are those of $F$ multiplied by $a^{(n)}_j$, and let $f(x)=\psi(x)\sum_{k<N}e(\omega_kx)F(x)\otimes u_{n,k}$. Then
+\[
+\norm{f(x)}_X=\abs{\psi(x)}N^{1/q}\norm{F(x)}_Z,\qquad
+\norm{T_mf(x)}_Y=\lambda_n\abs{\psi(x)}N^{1/q}\norm{G(x)}_Z ,
+\]
+because $\frac1t-\frac1r=\frac1q$. It remains to choose $F$ such that the quotient of the norms of $\psi G$ and $\psi F$ in $L^P(\R;Z)$ is at least $cL^\delta$ with $\delta>0$ and $c>0$ independent of $L$. Since $L=L_n=2^n$, we have $\lambda_nL_n^\delta\to\infty$ for every $\delta>0$, and the assertion follows.
+
+Let $Z=\ell^u$ with $u>2$. We take $F(x)=(P_n(x-\frac l{4L}))_{l<4L}$ and obtain $\norm{G(x)}\ge cL^{1/2-1/u}\norm{F(x)}$ for all $x$ as in Proposition~\ref{prop:gain}. If $1<u<2$, we take $F(x)=(D_n(x-\frac l{4L}))_{l<4L}$. From $\abs{D_n(y)}\le\min\{L,(2\operatorname{dist}(y,\Z))^{-1}\}$ we get $\norm{F(x)}^u\le C_uL^u$. Moreover $G(x)=(P_n(x-\frac l{4L}))_{l<4L}$, and since the points $\frac l{4L}$ are equidistributed, $\sum_l\abs{P_n(x-\frac l{4L})}^2=4L\cdot L$. As $\abs{P_n}^{u-2}\ge(2L)^{(u-2)/2}$ where $P_n\neq0$, we find $\norm{G(x)}^u\ge4L^2(2L)^{(u-2)/2}\geq2L^{1+u/2}$. Hence $\norm{G(x)}\ge cL^{1/u-1/2}\norm{F(x)}$.
+
+Let $Z=\C$ and $P>2$. Choose $x_0$ with $\psi(x_0)\ne0$ and let $F(x)=P_n(x-x_0)$, $G(x)=D_n(x-x_0)$. Then $\norm{\psi F}_P\le\sqrt{2L}\norm\psi_P$ and $\norm{\psi G}_P\ge cL^{1-1/P}$, by integration over $\abs{x-x_0}\le\frac1{8L}$, for large $L$. Let finally $Z=\C$ and $1<P<2$, and let $F=D_n$, $G=P_n$. Since $\psi$ decays rapidly, $\norm{\psi D_n}_P\le C\norm{D_n}_{L^P(0,1)}\le C'L^{1-1/P}$. The functions $\psi e(j\cdot)$, $0\le j<L$, are orthogonal in $L^2(\R)$, so $\norm{\psi P_n}_2^2=L\norm\psi_2^2$, and $\norm{\psi P_n}_2^2\le\norm{\psi P_n}_P^P\,(\sqrt{2L}\norm\psi_\infty)^{2-P}$ gives $\norm{\psi P_n}_P\ge cL^{1/2}$. In both cases the quotient is at least $cL^{\abs{1/2-1/P}}$.
+\end{proof}
+
+\begin{remark}\label{rem:rankone}
+For $X=\ell^q$, $Y=\ell^t$ and $P=2$ the diagonal symbols of the last proof do give bounded operators. Indeed, $T_mf$ then has the coordinates $\lambda_nN_n^{-1/r}T_{\mu_{n,k}}f_{n,k}$ with $\abs{\mu_{n,k}}\le1$, and for fixed $n$ H\"older's inequality in the coordinates and Plancherel's theorem give, with sums over $k<N=N_n$,
+\begin{align*}
+N^{-1/r}\norm{(T_{\mu_k}f_k)_k}_{L^2(\ell^t)}&\le N^{-1/r+1/t-1/2}\norm{(T_{\mu_k}f_k)_k}_{L^2(\ell^2)}\\
+&\le N^{1/q-1/2}\norm{(f_k)_k}_{L^2(\ell^2)}\le\norm{(f_k)_k}_{L^2(\ell^q)} .
+\end{align*}
+For $P=2$ the diagonal symbols of rank one do not suffice; the examples above use operators, such as $A_{n,k}$ in Section~\ref{sec:blocks}, which contain the identity on a space $\ell^u$ with $u\ne2$. In our construction it is also essential that the $s$-variation of $\mu_k$ is unbounded and is compensated by the small norm of $A_k$.
+\end{remark}
+
+\section{The Rubio de Francia inequality and Fourier type}\label{sec:Rubio}
+
+\begin{theorem}\label{thm:coeff}
+Let $X$ be a Banach space, $1\le P<\infty$ and $0<q<\infty$, and suppose that \eqref{eq:Rubio} holds for all $f\in\cS(\R;X)$ and all finite families of disjoint intervals. Then there is a constant $C'$ such that for all finite families of distinct integers $k_i$ and all $v_i\in X$
+\[
+\Bigl(\sum_i\norm{v_i}^q\Bigr)^{1/q}\le C'\Bigl(\int_0^1\bnorm{\sum_ie(k_it)v_i}^P\,dt\Bigr)^{1/P}.
+\]
+\end{theorem}
+\leannote{\lean{freqProj}, \lean{RubioDeFranciaBound}, \lean{exists_periodic_bound}, \lean{rubioDeFrancia_coefficients}}
+\begin{proof}
+Let $f=\psi F$ with $F(x)=\sum_ie(k_ix)v_i$ and $I_i=[k_i,k_i+1)$. By Lemma~\ref{lem:packet}, $S_{I_i}f=\psi e(k_i\cdot)v_i$, so the left-hand side of \eqref{eq:Rubio} is $\norm\psi_P(\sum\norm{v_i}^q)^{1/q}$. Since $F$ has period one and $\abs{\psi(x)}^P\le C(1+x^2)^{-1}$,
+\[
+\norm f_{L^P(\R;X)}^P=\int_0^1\sum_{k\in\Z}\abs{\psi(t+k)}^P\norm{F(t)}^P\,dt\le C''\int_0^1\norm{F(t)}^P\,dt .\qedhere
+\]
+\end{proof}
+The same test functions, with random signs, are used in \cite{DLV26} to derive cotype $q$.
+
+Recall that $X$ has Fourier type $\sigma\in[1,2]$ if $\norm{\sum_ke_kv_k}_{L^{\sigma'}(\T;X)}\le C\bigl(\sum_k\norm{v_k}^\sigma\bigr)^{1/\sigma}$ for all finite sequences.
+
+\begin{corollary}\label{cor:Fourier}
+Let $1<P<\infty$ and $2\le q<\infty$, and suppose that \eqref{eq:Rubio} holds. Then $X$ has Fourier type $\sigma$ for every $\sigma\in[1,2]$ with
+\begin{equation}\label{eq:sigma}
+\frac1\sigma>1-\frac{\min\{P',2\}}{2q}.
+\end{equation}
+In particular, if $P\le2$, then $X$ has Fourier type $\sigma$ for every $\sigma\in[1,q')$.
+\end{corollary}
+\begin{proof}
+This is the argument of \cite[Section~2.4]{DLV24}. By duality, Theorem~\ref{thm:coeff} gives
+\[
+\bnorm{\sum_ke_kv_k^*}_{L^{P'}(\T;X^*)}\le C'\Bigl(\sum_k\norm{v_k^*}^{q'}\Bigr)^{1/q'}
+\]
+for finite sequences in $X^*$, because the $X$-valued trigonometric polynomials are dense in $L^P(\T;X)$ and norm $L^{P'}(\T;X^*)$. With $P_0=\min\{P',2\}$ this holds also for the norm of $L^{P_0}$. Interpolation with the trivial estimate from $\ell^1$ to $L^\infty$, with parameter $P_0/2$, yields the estimate from $\ell^{\sigma_0}$ to $L^2(\T;X^*)$ with $\frac1{\sigma_0}=1-\frac{P_0}{2q}$, hence, for $n$ vectors,
+\[
+\bnorm{\sum_{k=1}^ne_kv_k^*}_{L^2(\T;X^*)}\le C\,n^{\frac1{\sigma_0}-\frac12}\Bigl(\sum_{k=1}^n\norm{v_k^*}^2\Bigr)^{1/2}.
+\]
+As in \cite[proof of Proposition~2.9]{DLV24}, by \cite[Lemma~13.1.32]{HNVW3} this implies that $X^*$ has Fourier type $\sigma$ for $\frac1\sigma>\frac1{\sigma_0}$, and Fourier type passes from $X^*$ to $X$ by \cite[Propositions~2.4.16 and~2.4.20]{HNVW1}.
+\end{proof}
+
+\begin{remark}
+We do not know whether \eqref{eq:sigma} is optimal. For $P>2$ and $q\geq2$ one may ask whether Fourier type $\min\{P',q'\}$ follows from \eqref{eq:Rubio}; for $P=q=4$, for instance, \eqref{eq:sigma} gives all $\sigma<\frac65$, whereas $\min\{P',q'\}=\frac43$. The argument above does not give this.
+\end{remark}
+
+\section{List of declarations}\label{sec:list}
+
+The library consists of the modules \texttt{RandomSigns}, \texttt{RudinShapiro}, \texttt{Variation}, \texttt{Packets}, \texttt{Blocks}, \texttt{BlockRBound}, \texttt{Symbol}, \texttt{Counterexample} and \texttt{RubioDeFrancia}. All declarations depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The library is self-contained over Mathlib. Tau~Ceti~\cite{TauCeti} (revision \texttt{a6aa384}, 22 December 2026) contains a general theory of $\cR$-bounded families, the Kahane--Khintchine inequalities, Fourier multiplier bounds on Bochner spaces and a transference of multiplier bounds to trigonometric sums (\nolinkurl{TauCeti/Analysis/Fourier/Multiplier/TrigonometricSum.lean}); Lemma~\ref{lem:packet} is the special case of symbols which are constant near the frequencies, where no limiting argument is needed. We have not used these files; Rudin--Shapiro sequences and $s$-variation do not occur there. Rudin--Shapiro polynomials occur also, in the language of polynomials, in the author's earlier formalisation on spatial numerical ranges on $\ell^p$~\cite{Ser26}, and union bounds for $\cR$-bounded families are formalised in \cite{Ser26R}; the present library does not depend on either. The accompanying script checks the Rudin--Shapiro identity, the pointwise gain, the $\cR$-bound for $p=4$, the divergence of the majorising series at $\rho=r$ and the estimate of Remark~\ref{rem:rankone} numerically; these checks are illustrations and are not used in the proofs.
+
+% begin declarations
+{\footnotesize
+\smallskip\noindent\emph{RandomSigns} (17): \lean{sgn}, \lean{abs_sgn}, \lean{sgn_mul_self}, \lean{signMean}, \lean{signMean_mono}, \lean{signMean_nonneg}, \lean{signMean_const_mul}, \lean{signMean_add}, \lean{signMean_succ}, \lean{signMean_norm_sq}, \lean{signMean_exp_le}, \lean{rpow_le_exp}, \lean{khintchine_real}, \lean{khintchine}, \lean{RBoundedBy}, \lean{IsRBounded}, \lean{IsRBounded.subset}.\par
+\smallskip\noindent\emph{RudinShapiro} (16): \lean{rsPair}, \lean{rsPair_sq}, \lean{rsSign}, \lean{rsSign_mul_self}, \lean{abs_rsSign}, \lean{rs_parallelogram}, \lean{rs_flat}, \lean{ex}, \lean{norm_ex}, \lean{ex_add}, \lean{ex_natCast_mul}, \lean{ex_int}, \lean{ex_add_int}, \lean{ex_re}, \lean{dirichlet_lower}, \lean{exists_shift}.\par
+\smallskip\noindent\emph{Variation} (8): \lean{sVariation}, \lean{dyadicInterval}, \lean{sVariation_one}, \lean{rpow_sum_rpow_le}, \lean{sVariation_le}, \lean{sum_edist_le}, \lean{sVariation_step_le}, \lean{sVariation_zero}.\par
+\smallskip\noindent\emph{Packets} (21): \lean{mulOp}, \lean{cutoff}, \lean{bump}, \lean{bump_ne_zero}, \lean{contDiff_bump}, \lean{hasCompactSupport_bump}, \lean{integrable_bump}, \lean{profile}, \lean{profile_eq}, \lean{profile_ne_zero}, \lean{fourierInv_apply_ex}, \lean{integrable_symbol_mul}, \lean{continuous_mulOp}, \lean{packetHat}, \lean{fourierInv_packetHat}, \lean{contDiff_packetHat}, \lean{hasCompactSupport_packetHat}, \lean{packet}, \lean{fourier_packet}, \lean{packet_apply}, \lean{mulOp_packet}.\par
+\smallskip\noindent\emph{Blocks} (21): \lean{Seq}, \lean{seqRealSpace}, \lean{idx}, \lean{bitSign}, \lean{norm_bitSign}, \lean{tsum_idx}, \lean{sum_bitSign_sq}, \lean{sum_bitSign_rpow}, \lean{enorm_rpow_eq_tsum}, \lean{memℓp_of_tsum_enorm}, \lean{blockConst}, \lean{blockConst_pos}, \lean{blockConst_rpow}, \lean{blockFun}, \lean{tsum_blockFun}, \lean{tsum_blockFun_le}, \lean{blockLin}, \lean{norm_blockLin_le}, \lean{block}, \lean{block_apply}, \lean{norm_block_le}.\par
+\smallskip\noindent\emph{BlockRBound} (10): \lean{signMean_rpow_le}, \lean{tsum_sum_rpow_le}, \lean{ofReal_signMean}, \lean{ofReal_norm_rpow}, \lean{ofReal_signMean_norm}, \lean{coe_random_sum}, \lean{square_function_le}, \lean{blockFamily}, \lean{block_square_function_le}, \lean{isRBounded_blockFamily}.\par
+\smallskip\noindent\emph{Symbol} (19): \lean{size}, \lean{size_pos}, \lean{symbolSeq}, \lean{symbol}, \lean{symbolSeq_eq}, \lean{symbol_eq}, \lean{symbol_of_lt_one}, \lean{stronglyMeasurable_symbol}, \lean{range_symbol_subset}, \lean{octaveBound}, \lean{enorm_symbolSeq_le}, \lean{sum_enorm_symbolSeq_le}, \lean{sVariation_symbol_le}, \lean{sVariation_symbol_eq_zero}, \lean{summable_two_rpow}, \lean{tsum_octaveBound}, \lean{tsum_sVariation_symbol}, \lean{enorm_symbol_le}, \lean{tendsto_symbol}.\par
+\smallskip\noindent\emph{Counterexample} (26): \lean{LpBoundedMultiplier}, \lean{unitVec}, \lean{unitVec_apply}, \lean{testLabels}, \lean{testFreq}, \lean{testCoeff}, \lean{testFun}, \lean{rsShift}, \lean{dirShift}, \lean{ex_testFreq}, \lean{inVec}, \lean{outVec}, \lean{smul_testCoeff}, \lean{sum_testCoeff}, \lean{testFun_apply}, \lean{mulOp_testFun}, \lean{inVec_apply}, \lean{norm_rsShift_le}, \lean{norm_inVec_le}, \lean{outVec_apply}, \lean{le_norm_outVec}, \lean{exists_gain}, \lean{testFun_ne_zero}, \lean{exists_pointwise_gain}, \lean{not_lpBounded_symbol}, \lean{decay_condition_necessary}.\par
+\smallskip\noindent\emph{RubioDeFrancia} (7): \lean{freqProj}, \lean{RubioDeFranciaBound}, \lean{exists_profile_bound}, \lean{summable_int_inv}, \lean{lintegral_eq_tsum_unit}, \lean{exists_periodic_bound}, \lean{rubioDeFrancia_coefficients}.\par
+}
+% end declarations
+
+\begin{thebibliography}{99}
+\bibitem{AB04} W.~Arendt and S.~Bu, \emph{Operator-valued multiplier theorems characterizing Hilbert spaces}, J. Aust. Math. Soc. \textbf{77} (2004), 175--184.
+\bibitem{CP01} P.~Cl\'ement and J.~Pr\"uss, \emph{An operator-valued transference principle and maximal regularity on vector-valued $L_p$-spaces}, in: Evolution equations and their applications in physical and life sciences, Lecture Notes in Pure and Appl. Math. \textbf{215}, Dekker, New York, 2001, 67--87.
+\bibitem{CRS88} R.~Coifman, J.~L. Rubio de Francia and S.~Semmes, \emph{Multiplicateurs de Fourier de $L^p(\mathbf R)$ et estimations quadratiques}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{306} (1988), no.~8, 351--354.
+\bibitem{DLV24} C.~Deng, E.~Lorist and M.~Veraar, \emph{Strongly Kreiss bounded operators in UMD Banach spaces}, Semigroup Forum \textbf{108} (2024), no.~3, 594--625, \href{https://doi.org/10.1007/s00233-024-10441-x}{doi:10.1007/s00233-024-10441-x}; arXiv:2311.01436.
+\bibitem{DLV26} C.~Deng, E.~Lorist and M.~Veraar, \emph{Operator-valued Fourier multipliers of bounded $s$-variation}, preprint, 2026. \url{https://arxiv.org/abs/2601.04803}
+\bibitem{GW03} M.~Girardi and L.~Weis, \emph{Operator-valued Fourier multiplier theorems on $L_p(X)$ and geometry of Banach spaces}, J. Funct. Anal. \textbf{204} (2003), no.~2, 320--354.
+\bibitem{Hy04} T.~Hyt\"onen, \emph{Fourier embeddings and Mihlin-type multiplier theorems}, Math. Nachr. \textbf{274/275} (2004), 74--103.
+\bibitem{HNVW1} T.~Hyt\"onen, J.~van Neerven, M.~Veraar and L.~Weis, \emph{Analysis in Banach spaces. Volume I: Martingales and Littlewood--Paley theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete \textbf{63}, Springer, 2016.
+\bibitem{HNVW2} T.~Hyt\"onen, J.~van Neerven, M.~Veraar and L.~Weis, \emph{Analysis in Banach spaces. Volume II: Probabilistic methods and operator theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete \textbf{67}, Springer, 2017.
+\bibitem{HNVW3} T.~Hyt\"onen, J.~van Neerven, M.~Veraar and L.~Weis, \emph{Analysis in Banach spaces. Volume III: Harmonic analysis and spectral theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete \textbf{76}, Springer, 2023.
+\bibitem{HP06} T.~Hyt\"onen and D.~Potapov, \emph{Vector-valued multiplier theorems of Coifman--Rubio de Francia--Semmes type}, Arch. Math. \textbf{87} (2006), 245--254.
+\bibitem{Ru59} W.~Rudin, \emph{Some theorems on Fourier coefficients}, Proc. Amer. Math. Soc. \textbf{10} (1959), 855--859.
+\bibitem{Ser26} D.~Serikov, \emph{Spatial numerical ranges and finite-dimensional Crouzeix-type constants on $\ell_p^n$}, release \texttt{v1.0.3}, 2026, \href{https://doi.org/10.5281/zenodo.25173371}{doi:10.5281/zenodo.25173371}.
+\bibitem{Ser26R} D.~Serikov, \emph{Union bounds for $\mathcal R$-bounded and $\gamma$-bounded families and a dyadic Mihlin multiplier theorem}, release \texttt{v1.0.0}, 2026, \url{https://github.com/dimaq12/rboundedness-union-geometry-and-dyadic-mihlin-lean}.
+\bibitem{Sh51} H.~S. Shapiro, \emph{Extremal problems for polynomials and power series}, Master's thesis, Massachusetts Institute of Technology, 1951.
+\bibitem{SW07} \v Z.~\v Strkalj and L.~Weis, \emph{On operator-valued Fourier multiplier theorems}, Trans. Amer. Math. Soc. \textbf{359} (2007), no.~8, 3529--3547.
+\bibitem{TauCeti} The Tau Ceti Contributors, \emph{TauCeti}, Lean~4 library, \url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{a6aa384}, 22 December 2026.
+\end{thebibliography}
+\end{document}
